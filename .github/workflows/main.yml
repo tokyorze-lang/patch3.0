@@ -1,0 +1,36 @@
+
+name: Build Pink Cyber Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build EXE
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name PinkCyber --add-data "pink_cyber\rules;pink_cyber\rules" --collect-all yara run_gui.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PinkCyber-Windows-EXE
+          path: dist/PinkCyber.exe
