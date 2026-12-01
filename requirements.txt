@@ -1,0 +1,4 @@
+psutil>=5.9,<8
+watchdog>=4,<7
+yara-python>=4.5,<5
+pyinstaller>=6.0,<7
